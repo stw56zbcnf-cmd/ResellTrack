@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResellTrack</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+      color: #111;
+    }
+
+    .app {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      box-sizing: border-box;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    button {
+      background: #111;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .profit {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <h1>📦 ResellTrack</h1>
+
+    <div class="card">
+      <h2>Ajouter une vente</h2>
+
+      <input id="article" placeholder="Nom de l'article">
+      <input id="achat" type="number" placeholder="Prix d'achat (€)">
+      <input id="vente" type="number" placeholder="Prix de vente (€)">
+
+      <button onclick="calculer()">Calculer le bénéfice</button>
+
+      <div class="profit" id="resultat"></div>
+    </div>
+  </div>
+
+  <script>
+    function calculer() {
+      const achat = Number(document.getElementById("achat").value);
+      const vente = Number(document.getElementById("vente").value);
+
+      if (!achat || !vente) {
+        document.getElementById("resultat").innerText =
+          "Entre les deux prix.";
+        return;
+      }
+
+      const benefice = vente - achat;
+
+      document.getElementById("resultat").innerText =
+        "💰 Bénéfice : " + benefice.toFixed(2) + " €";
+    }
+  </script>
+</body>
+</html>
