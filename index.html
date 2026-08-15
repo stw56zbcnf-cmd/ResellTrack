@@ -2,393 +2,526 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ResellTrack</title>
 
 <style>
 :root{
-  --bg:#f5f7fb;
-  --card:#ffffff;
-  --text:#172033;
-  --muted:#718096;
-  --primary:#5b5ce2;
-  --primary2:#8b5cf6;
-  --green:#10b981;
-  --blue:#3b82f6;
-  --orange:#f59e0b;
-  --red:#ef4444;
-  --border:#e7eaf0;
+  --black:#0b0b0b;
+  --dark:#111111;
+  --card:#1a1a1a;
+  --card2:#202020;
+  --blue:#2867f2;
+  --blue2:#3478ff;
+  --white:#f7f7f7;
+  --gray:#9b9b9b;
+  --border:#303030;
+  --green:#31d98b;
+  --red:#ff5c5c;
 }
 
 *{box-sizing:border-box}
 
 body{
   margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+  background:var(--black);
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
-header{
-  background:linear-gradient(135deg,var(--primary),var(--primary2));
-  color:white;
-  padding:24px 18px;
+.app{
+  min-height:100vh;
+  padding-bottom:95px;
 }
 
-header h1{
-  margin:0;
-  font-size:26px;
-}
+/* HEADER */
 
-header p{
-  margin:6px 0 0;
-  opacity:.85;
-}
-
-nav{
+.header{
+  height:78px;
+  background:#171717;
+  border-bottom:1px solid #303030;
   display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:12px 16px;
-  background:white;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:5;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
 }
 
-nav button{
-  border:0;
-  background:#f0f1f6;
-  color:#555;
-  padding:10px 14px;
-  border-radius:10px;
-  font-weight:bold;
-  white-space:nowrap;
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-.5px;
 }
 
-nav button.active{
-  background:var(--primary);
-  color:white;
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#303030;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#ddd;
 }
 
-main{
-  max-width:1050px;
-  margin:auto;
-  padding:18px;
-}
+/* PAGES */
 
 .page{
   display:none;
+  padding:28px 18px;
+  max-width:900px;
+  margin:auto;
 }
 
 .page.active{
   display:block;
 }
 
+.title{
+  font-size:34px;
+  font-weight:800;
+  margin:5px 0 25px;
+  letter-spacing:-1px;
+}
+
+/* BUTTONS */
+
 .actions{
   display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
+  gap:12px;
+  margin-bottom:25px;
 }
 
 button{
-  cursor:pointer;
   border:0;
-  border-radius:11px;
-  padding:11px 15px;
-  font-weight:bold;
+  cursor:pointer;
+  font:inherit;
+  font-weight:700;
 }
 
-.primary{
-  background:var(--primary);
+.blue-btn{
+  background:var(--blue);
   color:white;
+  padding:14px 22px;
+  border-radius:12px;
+  font-size:16px;
 }
 
-.secondary{
-  background:white;
-  color:var(--text);
-  border:1px solid var(--border);
+.blue-btn:hover{
+  background:var(--blue2);
 }
 
-.cards{
+.dark-btn{
+  background:#191919;
+  color:#eee;
+  border:1px solid #373737;
+  padding:14px 22px;
+  border-radius:12px;
+  font-size:16px;
+}
+
+/* STAT CARDS */
+
+.stats{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
 }
 
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:17px;
-  box-shadow:0 3px 12px #17203310;
+.stat{
+  background:var(--card);
+  border:1px solid #292929;
+  border-radius:20px;
+  padding:25px 22px;
+  min-height:155px;
 }
 
-.card small{
-  display:block;
-  color:var(--muted);
-  margin-top:7px;
+.stat-label{
+  color:#aaa;
+  font-size:16px;
+  margin-bottom:12px;
 }
 
-.card strong{
-  display:block;
-  font-size:25px;
-  margin-top:6px;
+.stat-value{
+  font-size:43px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
 
-.icon{
-  font-size:22px;
+.stat-small{
+  display:inline-block;
+  margin-top:12px;
+  background:var(--blue);
+  color:white;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:14px;
+  font-weight:700;
 }
 
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
+/* PANELS */
 
 .panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px;
+  background:var(--card);
+  border:1px solid #292929;
+  border-radius:20px;
   margin-top:16px;
+  padding:22px;
 }
 
-.panel h2{
-  margin:0 0 14px;
-  font-size:18px;
+.panel-title{
+  font-size:19px;
+  font-weight:750;
+  margin-bottom:18px;
 }
 
-.tablewrap{
-  overflow-x:auto;
-}
-
-table{
-  width:100%;
-  min-width:650px;
-  border-collapse:collapse;
-}
-
-th,td{
-  padding:11px 7px;
-  text-align:left;
-  border-bottom:1px solid var(--border);
-  font-size:14px;
-}
-
-th{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.profit{
-  color:var(--green);
-  font-weight:bold;
-}
-
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.in{
-  background:#dcfce7;
-  color:#087443;
-}
-
-.sold{
-  background:#dbeafe;
-  color:#1d4ed8;
-}
+/* PRODUCT */
 
 .product{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:16px;
-  margin-bottom:10px;
+  background:var(--card);
+  border:1px solid #292929;
+  border-radius:17px;
+  padding:18px;
+  margin-bottom:12px;
   display:flex;
   justify-content:space-between;
   gap:15px;
 }
 
-.product h3{
-  margin:0 0 6px;
+.product-name{
+  font-size:17px;
+  font-weight:750;
 }
 
-.product p{
-  margin:5px 0;
-  color:var(--muted);
-  font-size:13px;
+.product-info{
+  color:var(--gray);
+  margin-top:6px;
+  font-size:14px;
 }
+
+.product-price{
+  margin-top:9px;
+  font-weight:700;
+}
+
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.instock{
+  background:#123c2b;
+  color:var(--green);
+}
+
+.sold{
+  background:#142c54;
+  color:#62a0ff;
+}
+
+/* TABLE */
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th{
+  text-align:left;
+  color:#888;
+  font-size:12px;
+  padding:12px 8px;
+}
+
+td{
+  padding:14px 8px;
+  border-top:1px solid #2a2a2a;
+  font-size:14px;
+}
+
+.profit{
+  color:var(--green);
+  font-weight:700;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+  position:fixed;
+  bottom:12px;
+  left:12px;
+  right:12px;
+  height:68px;
+  background:#1a1a1a;
+  border:1px solid #383838;
+  border-radius:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  z-index:10;
+  box-shadow:0 8px 35px #000;
+}
+
+.nav-btn{
+  background:transparent;
+  color:#999;
+  padding:12px 15px;
+  border-radius:24px;
+  font-size:14px;
+}
+
+.nav-btn.active{
+  background:#333;
+  color:white;
+}
+
+/* MODAL */
 
 .modal{
+  display:none;
   position:fixed;
   inset:0;
-  background:#0008;
-  display:none;
+  background:#000b;
+  z-index:30;
   align-items:center;
   justify-content:center;
-  padding:18px;
-  z-index:20;
+  padding:20px;
 }
 
 .modal.show{
   display:flex;
 }
 
-.modalbox{
-  background:white;
+.modal-box{
   width:100%;
   max-width:450px;
-  max-height:90vh;
-  overflow:auto;
-  padding:20px;
-  border-radius:18px;
+  background:#191919;
+  border:1px solid #383838;
+  border-radius:20px;
+  padding:22px;
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
 }
 
 .close{
-  float:right;
-  background:#eee;
+  background:#303030;
+  color:white;
+  border-radius:50%;
+  width:35px;
+  height:35px;
 }
 
 .form{
   display:grid;
-  gap:11px;
+  gap:13px;
 }
 
-.form label{
-  font-size:12px;
-  color:var(--muted);
-  font-weight:bold;
+label{
+  color:#aaa;
+  font-size:13px;
+  font-weight:600;
 }
 
 input,select{
   width:100%;
-  padding:12px;
-  margin-top:5px;
-  border:1px solid var(--border);
-  border-radius:10px;
+  margin-top:6px;
+  padding:13px;
+  background:#101010;
+  color:white;
+  border:1px solid #3a3a3a;
+  border-radius:11px;
   font-size:15px;
 }
 
+/* CATEGORY */
+
+.category{
+  margin-bottom:16px;
+}
+
+.category-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:7px;
+  font-size:14px;
+}
+
 .bar{
-  height:12px;
-  background:#edf0f6;
+  height:9px;
+  background:#303030;
   border-radius:20px;
   overflow:hidden;
-  margin-top:7px;
 }
 
 .bar span{
   display:block;
   height:100%;
-  background:linear-gradient(90deg,var(--primary),var(--primary2));
+  background:var(--blue);
+  border-radius:20px;
 }
+
+/* EMPTY */
 
 .empty{
   text-align:center;
-  padding:25px;
-  color:var(--muted);
+  padding:35px;
+  color:#777;
 }
 
-@media(max-width:750px){
-  .cards{
-    grid-template-columns:repeat(2,1fr);
+/* MOBILE */
+
+@media(max-width:650px){
+
+  .header{
+    padding:0 20px;
   }
 
-  .grid2{
+  .title{
+    font-size:31px;
+  }
+
+  .stats{
     grid-template-columns:1fr;
   }
 
-  .product{
-    display:block;
+  .stat{
+    min-height:145px;
   }
 
-  .product .right{
-    margin-top:10px;
+  .stat-value{
+    font-size:40px;
+  }
+
+  .actions{
+    flex-wrap:wrap;
+  }
+
+  .blue-btn,
+  .dark-btn{
+    flex:1;
+  }
+
+  .bottom-nav{
+    overflow:hidden;
+  }
+
+  .nav-btn{
+    padding:12px 9px;
+    font-size:13px;
   }
 }
 </style>
 </head>
 
+
 <body>
 
-<header>
-  <h1>ResellTrack</h1>
-  <p>Ton suivi de revente, simplement.</p>
+<div class="app">
+
+<!-- HEADER -->
+
+<header class="header">
+  <div class="logo">ResellTrack</div>
+  <div class="avatar">M</div>
 </header>
 
-<nav>
-  <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
-  <button onclick="showPage('products',this)">📦 Products</button>
-  <button onclick="showPage('inventory',this)">🗂️ Inventory</button>
-  <button onclick="showPage('sales',this)">💰 Sales</button>
-</nav>
 
-<main>
+<!-- DASHBOARD -->
 
-<!-- OVERVIEW -->
-<section id="overview" class="page active">
+<section id="dashboard" class="page active">
+
+<h1 class="title">Resale Overview</h1>
 
 <div class="actions">
-  <button class="primary" onclick="openProduct()">＋ Add Product</button>
-  <button class="secondary" onclick="openSale()">💰 Record Sale</button>
-</div>
 
-<div class="cards">
+<button class="blue-btn" onclick="openSale()">
+Record Sale
+</button>
 
-<div class="card">
-<span class="icon">💚</span>
-<small>Total Net Profit</small>
-<strong id="ovProfit">€0.00</strong>
-<small id="ovSales">0 sales</small>
-</div>
-
-<div class="card">
-<span class="icon">💵</span>
-<small>Gross Revenue</small>
-<strong id="ovRevenue">€0.00</strong>
-</div>
-
-<div class="card">
-<span class="icon">🛍️</span>
-<small>Items Sold</small>
-<strong id="ovSold">0</strong>
-</div>
-
-<div class="card">
-<span class="icon">📦</span>
-<small>Available Inventory</small>
-<strong id="ovStock">0</strong>
-</div>
+<button class="dark-btn" onclick="openProduct()">
+＋ Add Product
+</button>
 
 </div>
 
-<div class="grid2">
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-label">Total Net Profit</div>
+<div class="stat-value" id="profit">€0</div>
+<div class="stat-small" id="profitBadge">0 sales</div>
+</div>
+
+
+<div class="stat">
+<div class="stat-label">Gross Revenue</div>
+<div class="stat-value" id="revenue">€0</div>
+<div class="stat-small" id="orders">0 orders</div>
+</div>
+
+
+<div class="stat">
+<div class="stat-label">Items Sold</div>
+<div class="stat-value" id="sold">0</div>
+<div class="stat-small" id="average">Avg €0 net/item</div>
+</div>
+
+
+<div class="stat">
+<div class="stat-label">Available Inventory</div>
+<div class="stat-value" id="stock">0</div>
+<div class="stat-small">items in stock</div>
+</div>
+
+</div>
+
 
 <div class="panel">
-<h2>📈 Profit Trend</h2>
+
+<div class="panel-title">
+📈 Profit Trend
+</div>
+
 <div id="trend"></div>
+
 </div>
 
+
 <div class="panel">
-<h2>🏷️ Inventory by Category</h2>
+
+<div class="panel-title">
+🏷️ Inventory by Category
+</div>
+
 <div id="categories"></div>
-</div>
 
 </div>
+
 
 <div class="panel">
-<h2>🧾 Recent Sales</h2>
 
-<div class="tablewrap">
+<div class="panel-title">
+Recent Sales
+</div>
+
+<div class="table-wrap">
+
 <table>
+
 <thead>
 <tr>
 <th>Date</th>
@@ -398,8 +531,10 @@ input,select{
 </tr>
 </thead>
 
-<tbody id="recentSales"></tbody>
+<tbody id="recent"></tbody>
+
 </table>
+
 </div>
 
 </div>
@@ -408,10 +543,17 @@ input,select{
 
 
 <!-- PRODUCTS -->
+
 <section id="products" class="page">
 
+<h1 class="title">Products</h1>
+
 <div class="actions">
-<button class="primary" onclick="openProduct()">＋ Add Product</button>
+
+<button class="blue-btn" onclick="openProduct()">
+＋ Add Product
+</button>
+
 </div>
 
 <div id="productsList"></div>
@@ -420,46 +562,45 @@ input,select{
 
 
 <!-- INVENTORY -->
+
 <section id="inventory" class="page">
 
-<div class="cards">
+<h1 class="title">Inventory</h1>
 
-<div class="card">
-<span class="icon">📦</span>
-<small>Active items</small>
-<strong id="invItems">0</strong>
-<small>units in stock</small>
+<div class="stats">
+
+<div class="stat">
+<div class="stat-label">Active items</div>
+<div class="stat-value" id="invItems">0</div>
+<div class="stat-small">units in stock</div>
 </div>
 
-<div class="card">
-<span class="icon">💶</span>
-<small>Cost value</small>
-<strong id="invCost">€0.00</strong>
+<div class="stat">
+<div class="stat-label">Cost value</div>
+<div class="stat-value" id="invCost">€0</div>
 </div>
 
-<div class="card">
-<span class="icon">🏷️</span>
-<small>Potential list value</small>
-<strong id="invList">€0.00</strong>
+<div class="stat">
+<div class="stat-label">Potential list value</div>
+<div class="stat-value" id="invList">€0</div>
 </div>
 
-<div class="card">
-<span class="icon">📊</span>
-<small>Potential profit</small>
-<strong id="invPotential">€0.00</strong>
+<div class="stat">
+<div class="stat-label">Potential profit</div>
+<div class="stat-value" id="potential">€0</div>
 </div>
 
 </div>
+
 
 <div class="panel">
 
-<h2>Inventory</h2>
-
-<div class="tablewrap">
+<div class="table-wrap">
 
 <table>
 
 <thead>
+
 <tr>
 <th>Product</th>
 <th>Category</th>
@@ -469,6 +610,7 @@ input,select{
 <th>Qty</th>
 <th>Status</th>
 </tr>
+
 </thead>
 
 <tbody id="inventoryTable"></tbody>
@@ -483,37 +625,43 @@ input,select{
 
 
 <!-- SALES -->
+
 <section id="sales" class="page">
 
+<h1 class="title">Sales</h1>
+
 <div class="actions">
-<button class="primary" onclick="openSale()">＋ Record Sale</button>
-</div>
 
-<div class="cards">
-
-<div class="card">
-<span class="icon">💵</span>
-<small>Total revenue</small>
-<strong id="salesRevenue">€0.00</strong>
-</div>
-
-<div class="card">
-<span class="icon">💚</span>
-<small>Total profit</small>
-<strong id="salesProfit">€0.00</strong>
-</div>
+<button class="blue-btn" onclick="openSale()">
+＋ Record Sale
+</button>
 
 </div>
+
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-label">Total revenue</div>
+<div class="stat-value" id="salesRevenue">€0</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Total profit</div>
+<div class="stat-value" id="salesProfit">€0</div>
+</div>
+
+</div>
+
 
 <div class="panel">
 
-<h2>Sales</h2>
-
-<div class="tablewrap">
+<div class="table-wrap">
 
 <table>
 
 <thead>
+
 <tr>
 <th>Date</th>
 <th>Product</th>
@@ -522,6 +670,7 @@ input,select{
 <th>Shipping</th>
 <th>Profit</th>
 </tr>
+
 </thead>
 
 <tbody id="salesTable"></tbody>
@@ -534,158 +683,184 @@ input,select{
 
 </section>
 
-</main>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-nav">
+
+<button class="nav-btn active"
+onclick="showPage('dashboard',this)">
+Dashboard
+</button>
+
+<button class="nav-btn"
+onclick="showPage('products',this)">
+Products
+</button>
+
+<button class="nav-btn"
+onclick="showPage('inventory',this)">
+Inventory
+</button>
+
+<button class="nav-btn"
+onclick="showPage('sales',this)">
+Sales
+</button>
+
+</nav>
+
+</div>
 
 
 <!-- MODAL -->
 
 <div class="modal" id="modal">
 
-<div class="modalbox">
+<div class="modal-box">
 
-<button class="close" onclick="closeModal()">✕</button>
+<div class="modal-header">
 
-<h2 id="modalTitle"></h2>
+<h2 id="modalTitle">Add Product</h2>
+
+<button class="close" onclick="closeModal()">×</button>
+
+</div>
 
 
-<!-- ADD PRODUCT -->
+<!-- PRODUCT FORM -->
 
 <div id="productForm" class="form">
 
 <label>
 Product name
-<input id="productName" placeholder="Ex: Levi's 501">
+<input id="pName" placeholder="Ex: Levi's 501">
 </label>
 
 <label>
 Brand
-<input id="productBrand" placeholder="Ex: Levi's">
+<input id="pBrand" placeholder="Ex: Levi's">
 </label>
 
 <label>
 Category
-<input id="productCategory" placeholder="Ex: Bottoms">
+<input id="pCategory" placeholder="Ex: Bottoms">
 </label>
 
 <label>
 Size
-<input id="productSize" placeholder="Ex: 32x32">
+<input id="pSize" placeholder="Ex: 32x32">
 </label>
 
 <label>
 Purchase price (€)
-<input id="productCost" type="number" step="0.01" placeholder="5">
+<input id="pCost" type="number" step="0.01">
 </label>
 
 <label>
 List price (€)
-<input id="productList" type="number" step="0.01" placeholder="15">
+<input id="pList" type="number" step="0.01">
 </label>
 
 <label>
 Quantity
-<input id="productQty" type="number" min="1" value="1">
+<input id="pQty" type="number" value="1" min="1">
 </label>
 
-<button class="primary" onclick="addProduct()">
+<button class="blue-btn" onclick="addProduct()">
 Add Product
 </button>
 
 </div>
 
 
-<!-- RECORD SALE -->
+<!-- SALE FORM -->
 
 <div id="saleForm" class="form" style="display:none">
 
 <label>
 Product
-<select id="saleProduct"></select>
+<select id="sProduct"></select>
 </label>
 
 <label>
 Sale price (€)
-<input id="salePrice" type="number" step="0.01" placeholder="15">
+<input id="sPrice" type="number" step="0.01">
 </label>
 
 <label>
 Fees (€)
-<input id="saleFees" type="number" step="0.01" value="0">
+<input id="sFees" type="number" step="0.01" value="0">
 </label>
 
 <label>
 Shipping (€)
-<input id="saleShipping" type="number" step="0.01" value="0">
+<input id="sShipping" type="number" step="0.01" value="0">
 </label>
 
 <label>
 Date
-<input id="saleDate" type="date">
+<input id="sDate" type="date">
 </label>
 
-<button class="primary" onclick="recordSale()">
+<button class="blue-btn" onclick="recordSale()">
 Record Sale
 </button>
 
 </div>
 
 </div>
+
 </div>
 
 
 <script>
 
-const STORAGE_KEY="reselltrack_v2";
+const KEY="reselltrack_dark_v1";
 
 let data=JSON.parse(
-localStorage.getItem(STORAGE_KEY) ||
+localStorage.getItem(KEY) ||
 '{"products":[],"sales":[]}'
 );
 
 
-function money(value){
-return "€"+Number(value||0).toFixed(2);
+function euro(n){
+return "€"+Number(n||0).toFixed(2);
 }
 
 
 function save(){
-localStorage.setItem(
-STORAGE_KEY,
-JSON.stringify(data)
-);
-
+localStorage.setItem(KEY,JSON.stringify(data));
 render();
 }
 
 
-function showPage(page,button){
+function showPage(id,button){
 
 document.querySelectorAll(".page")
 .forEach(p=>p.classList.remove("active"));
 
-document.getElementById(page)
+document.getElementById(id)
 .classList.add("active");
 
-document.querySelectorAll("nav button")
+document.querySelectorAll(".nav-btn")
 .forEach(b=>b.classList.remove("active"));
 
 button.classList.add("active");
+
+window.scrollTo(0,0);
 
 render();
 }
 
 
-function openModal(title){
-
-document.getElementById("modalTitle").textContent=title;
-
+function openModal(){
 document.getElementById("modal")
 .classList.add("show");
 }
 
 
 function closeModal(){
-
 document.getElementById("modal")
 .classList.remove("show");
 }
@@ -693,31 +868,35 @@ document.getElementById("modal")
 
 function openProduct(){
 
+document.getElementById("modalTitle")
+.textContent="Add Product";
+
 document.getElementById("productForm")
 .style.display="grid";
 
 document.getElementById("saleForm")
 .style.display="none";
 
-openModal("Add Product");
+openModal();
 }
 
 
 function openSale(){
 
-let stock=data.products.filter(
+let available=data.products.filter(
 p=>p.qty>0
 );
 
-if(stock.length===0){
+if(!available.length){
 
-alert(
-"Aucun article en stock. Ajoute d'abord un produit."
-);
+alert("Ajoute d'abord un produit en stock.");
 
 return;
 }
 
+
+document.getElementById("modalTitle")
+.textContent="Record Sale";
 
 document.getElementById("productForm")
 .style.display="none";
@@ -726,68 +905,54 @@ document.getElementById("saleForm")
 .style.display="grid";
 
 
-document.getElementById("saleProduct")
-.innerHTML=stock.map(p=>{
+document.getElementById("sProduct")
+.innerHTML=available.map(p=>{
 
-let index=data.products.indexOf(p);
+let i=data.products.indexOf(p);
 
-return `
-<option value="${index}">
-${p.name} — ${money(p.list)}
-</option>
-`;
+return `<option value="${i}">
+${p.name} — ${euro(p.list)}
+</option>`;
 
 }).join("");
 
 
-document.getElementById("saleDate")
+document.getElementById("sDate")
 .value=new Date()
 .toISOString()
 .slice(0,10);
 
-
-document.getElementById("salePrice").value="";
-document.getElementById("saleFees").value="0";
-document.getElementById("saleShipping").value="0";
-
-
-openModal("Record Sale");
+openModal();
 }
 
 
 function addProduct(){
 
-let name=document.getElementById("productName").value.trim();
+let name=document.getElementById("pName").value.trim();
 
-let brand=document.getElementById("productBrand").value.trim();
+let brand=document.getElementById("pBrand").value.trim();
 
-let category=document.getElementById("productCategory").value.trim();
+let category=document.getElementById("pCategory").value.trim();
 
-let size=document.getElementById("productSize").value.trim();
+let size=document.getElementById("pSize").value.trim();
 
 let cost=Number(
-document.getElementById("productCost").value
+document.getElementById("pCost").value
 );
 
 let list=Number(
-document.getElementById("productList").value
+document.getElementById("pList").value
 );
 
 let qty=Math.max(
 1,
-Number(document.getElementById("productQty").value)||1
+Number(document.getElementById("pQty").value)||1
 );
 
 
-if(
-!name ||
-cost<0 ||
-list<0
-){
+if(!name || cost<0 || list<0){
 
-alert(
-"Remplis le nom et les prix."
-);
+alert("Remplis les informations.");
 
 return;
 }
@@ -795,20 +960,13 @@ return;
 
 data.products.push({
 
-name:name,
-
-brand:brand,
-
-category:category,
-
-size:size,
-
-cost:cost,
-
-list:list,
-
-qty:qty,
-
+name,
+brand,
+category,
+size,
+cost,
+list,
+qty,
 bought:new Date()
 .toISOString()
 .slice(0,10)
@@ -820,50 +978,35 @@ save();
 
 closeModal();
 
-
-document.getElementById("productName").value="";
-document.getElementById("productBrand").value="";
-document.getElementById("productCategory").value="";
-document.getElementById("productSize").value="";
-document.getElementById("productCost").value="";
-document.getElementById("productList").value="";
-document.getElementById("productQty").value="1";
-
 }
 
 
 function recordSale(){
 
-let index=Number(
-document.getElementById("saleProduct").value
+let i=Number(
+document.getElementById("sProduct").value
 );
 
-let product=data.products[index];
+let product=data.products[i];
 
 let price=Number(
-document.getElementById("salePrice").value
+document.getElementById("sPrice").value
 );
 
 let fees=Number(
-document.getElementById("saleFees").value
+document.getElementById("sFees").value
 )||0;
 
 let shipping=Number(
-document.getElementById("saleShipping").value
+document.getElementById("sShipping").value
 )||0;
 
-let date=document.getElementById("saleDate").value;
+let date=document.getElementById("sDate").value;
 
 
-if(
-!product ||
-price<=0 ||
-!date
-){
+if(!product || price<=0){
 
-alert(
-"Remplis les informations de vente."
-);
+alert("Remplis le prix de vente.");
 
 return;
 }
@@ -878,19 +1021,13 @@ price
 
 data.sales.push({
 
-date:date,
-
+date,
 product:product.name,
-
-price:price,
-
-fees:fees,
-
-shipping:shipping,
-
-cost:product.cost,
-
-profit:profit
+price,
+fees,
+shipping,
+profit,
+cost:product.cost
 
 });
 
@@ -907,55 +1044,60 @@ closeModal();
 function render(){
 
 let revenue=data.sales.reduce(
-(total,sale)=>total+sale.price,
-0
+(a,s)=>a+s.price,0
 );
-
 
 let profit=data.sales.reduce(
-(total,sale)=>total+sale.profit,
-0
+(a,s)=>a+s.profit,0
 );
 
+let sold=data.sales.length;
 
 let stock=data.products.reduce(
-(total,product)=>total+product.qty,
-0
+(a,p)=>a+p.qty,0
 );
 
 
-document.getElementById("ovProfit")
-.textContent=money(profit);
+document.getElementById("profit")
+.textContent=euro(profit);
 
-document.getElementById("ovRevenue")
-.textContent=money(revenue);
+document.getElementById("revenue")
+.textContent=euro(revenue);
 
-document.getElementById("ovSold")
-.textContent=data.sales.length;
+document.getElementById("sold")
+.textContent=sold;
 
-document.getElementById("ovStock")
+document.getElementById("stock")
 .textContent=stock;
 
-document.getElementById("ovSales")
-.textContent=data.sales.length+" sales";
+document.getElementById("orders")
+.textContent=sold+" orders";
+
+document.getElementById("profitBadge")
+.textContent=sold+" sales";
+
+document.getElementById("average")
+.textContent=
+"Avg "+
+euro(sold?profit/sold:0)+
+" net/item";
 
 
 document.getElementById("salesRevenue")
-.textContent=money(revenue);
+.textContent=euro(revenue);
 
 document.getElementById("salesProfit")
-.textContent=money(profit);
+.textContent=euro(profit);
 
+
+/* INVENTORY */
 
 let cost=data.products.reduce(
-(total,p)=>total+(p.cost*p.qty),
-0
+(a,p)=>a+p.cost*p.qty,0
 );
 
-
 let list=data.products.reduce(
-(total,p)=>total+(p.list*p.qty),
-0
+(a,p)=>a+p.list*p.qty,0
 );
 
 
@@ -963,78 +1105,75 @@ document.getElementById("invItems")
 .textContent=stock;
 
 document.getElementById("invCost")
-.textContent=money(cost);
+.textContent=euro(cost);
 
 document.getElementById("invList")
-.textContent=money(list);
+.textContent=euro(list);
 
-document.getElementById("invPotential")
-.textContent=money(list-cost);
+document.getElementById("potential")
+.textContent=euro(list-cost);
 
 
 /* PRODUCTS */
 
-let productsHTML=data.products
-.slice()
-.reverse()
-.map(p=>{
+document.getElementById("productsList").innerHTML=
 
-let status=
-p.qty>0
-?'<span class="badge in">In stock</span>'
-:'<span class="badge sold">Sold</span>';
+data.products.length
 
-return `
+?
+
+data.products.slice().reverse().map(p=>`
 
 <div class="product">
 
 <div>
 
-<h3>${escapeHTML(p.name)}</h3>
+<div class="product-name">
+${safe(p.name)}
+</div>
 
-<p>
-${escapeHTML(p.brand||"—")}
+<div class="product-info">
+${safe(p.brand||"—")}
 ·
-${escapeHTML(p.size||"—")}
-</p>
+${safe(p.size||"—")}
+</div>
 
-<p>
-${money(p.cost)}
+<div class="product-price">
+${euro(p.cost)}
 →
-${money(p.list)}
-</p>
+${euro(p.list)}
+</div>
 
-<p>
-Bought ${escapeHTML(p.bought)}
-</p>
+<div class="product-info">
+Bought ${safe(p.bought)}
+</div>
 
 </div>
 
-<div class="right">
+<div>
 
-${status}
+<span class="badge ${p.qty?"instock":"sold"}">
 
-<p>
+${p.qty?"In stock":"Sold"}
+
+</span>
+
+<div class="product-info">
 Qty: ${p.qty}
-</p>
-
 </div>
 
 </div>
 
-`;
+</div>
 
-})
-.join("");
+`).join("")
 
+:
 
-document.getElementById("productsList")
-.innerHTML=
-productsHTML ||
-'<div class="panel empty">No products yet.</div>';
+'<div class="empty">No products yet.</div>';
 
 
-/* INVENTORY */
+/* INVENTORY TABLE */
 
 document.getElementById("inventoryTable")
 .innerHTML=
@@ -1043,23 +1182,23 @@ data.products.map(p=>`
 
 <tr>
 
-<td>${escapeHTML(p.name)}</td>
+<td>${safe(p.name)}</td>
 
-<td>${escapeHTML(p.category||"")}</td>
+<td>${safe(p.category||"—")}</td>
 
-<td>${escapeHTML(p.size||"—")}</td>
+<td>${safe(p.size||"—")}</td>
 
-<td>${money(p.cost)}</td>
+<td>${euro(p.cost)}</td>
 
-<td>${money(p.list)}</td>
+<td>${euro(p.list)}</td>
 
 <td>${p.qty}</td>
 
 <td>
 
-<span class="badge ${p.qty>0?"in":"sold"}">
+<span class="badge ${p.qty?"instock":"sold"}">
 
-${p.qty>0?"In stock":"Sold"}
+${p.qty?"In stock":"Sold"}
 
 </span>
 
@@ -1074,30 +1213,27 @@ ${p.qty>0?"In stock":"Sold"}
 '<tr><td colspan="7">No products yet.</td></tr>';
 
 
-/* SALES */
+/* SALES TABLE */
 
 document.getElementById("salesTable")
 .innerHTML=
 
-data.sales
-.slice()
-.reverse()
-.map(s=>`
+data.sales.slice().reverse().map(s=>`
 
 <tr>
 
-<td>${escapeHTML(s.date)}</td>
+<td>${safe(s.date)}</td>
 
-<td>${escapeHTML(s.product)}</td>
+<td>${safe(s.product)}</td>
 
-<td>${money(s.price)}</td>
+<td>${euro(s.price)}</td>
 
-<td>${money(s.fees)}</td>
+<td>${euro(s.fees)}</td>
 
-<td>${money(s.shipping)}</td>
+<td>${euro(s.shipping)}</td>
 
 <td class="profit">
-${money(s.profit)}
+${euro(s.profit)}
 </td>
 
 </tr>
@@ -1109,27 +1245,24 @@ ${money(s.profit)}
 '<tr><td colspan="6">No sales yet.</td></tr>';
 
 
-/* RECENT SALES */
+/* RECENT */
 
-document.getElementById("recentSales")
+document.getElementById("recent")
 .innerHTML=
 
-data.sales
-.slice()
-.reverse()
-.slice(0,8)
+data.sales.slice().reverse().slice(0,7)
 .map(s=>`
 
 <tr>
 
-<td>${escapeHTML(s.date)}</td>
+<td>${safe(s.date)}</td>
 
-<td>${escapeHTML(s.product)}</td>
+<td>${safe(s.product)}</td>
 
-<td>${money(s.price)}</td>
+<td>${euro(s.price)}</td>
 
 <td class="profit">
-${money(s.profit)}
+${euro(s.profit)}
 </td>
 
 </tr>
@@ -1141,7 +1274,7 @@ ${money(s.profit)}
 '<tr><td colspan="4">No sales yet.</td></tr>';
 
 
-/* PROFIT TREND */
+/* TREND */
 
 document.getElementById("trend")
 .innerHTML=
@@ -1150,23 +1283,25 @@ data.sales.length
 
 ?
 
-data.sales
-.slice()
-.reverse()
-.slice(0,7)
+data.sales.slice().reverse().slice(0,7)
 .map(s=>`
 
-<p>
+<div style="
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #292929;
+">
 
-${escapeHTML(s.date)}
-
-—
-
-<span class="profit">
-${money(s.profit)}
+<span style="color:#999">
+${safe(s.date)}
 </span>
 
-</p>
+<span class="profit">
+${euro(s.profit)}
+</span>
+
+</div>
 
 `).join("")
 
@@ -1177,54 +1312,50 @@ ${money(s.profit)}
 
 /* CATEGORIES */
 
-let categories={};
+let cats={};
 
 data.products
 .filter(p=>p.qty>0)
 .forEach(p=>{
 
-let category=
-p.category ||
-"Other";
+let c=p.category||"Other";
 
-categories[category]=
-(categories[category]||0)+p.qty;
+cats[c]=(cats[c]||0)+p.qty;
 
 });
 
 
-let totalStock=
-Object.values(categories)
+let total=Object.values(cats)
 .reduce((a,b)=>a+b,0);
 
 
 document.getElementById("categories")
 .innerHTML=
 
-Object.entries(categories)
-.map(([category,count])=>`
+Object.entries(cats)
+.map(([name,count])=>`
 
-<p>
+<div class="category">
 
-<b>${escapeHTML(category)}</b>
-—
-${count} item${count>1?"s":""}
+<div class="category-row">
 
-<span class="bar">
+<span>${safe(name)}</span>
 
-<span
-style="width:${Math.min(
-100,
-count/Math.max(totalStock,1)*100
-)}%">
-</span>
+<span>${count}</span>
 
-</span>
+</div>
 
-</p>
+<div class="bar">
 
-`)
-.join("")
+<span style="
+width:${count/Math.max(total,1)*100}%
+"></span>
+
+</div>
+
+</div>
+
+`).join("")
 
 ||
 
@@ -1233,9 +1364,9 @@ count/Math.max(totalStock,1)*100
 }
 
 
-function escapeHTML(value){
+function safe(text){
 
-return String(value??"")
+return String(text||"")
 .replace(/&/g,"&amp;")
 .replace(/</g,"&lt;")
 .replace(/>/g,"&gt;")
