@@ -8,62 +8,413 @@
 <script data-goatcounter="https://reselltrack.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#09090e;--card:#14141e;--card2:#1c1c29;--purple:#985cff;--purple2:#713bea;--text:#f7f5ff;--muted:#9290a5;--green:#42dfa0;--border:#29283a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-button,input,select{font:inherit}
-.header{height:76px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:#11111a;border-bottom:1px solid var(--border)}
-.logo{font:700 23px 'Space Grotesk';letter-spacing:-1px}
-.logo span{color:var(--purple)}
-.avatar{background:#33234e;color:#cbaaff;border-radius:50%;padding:12px 15px;font-weight:700}
-.page{display:none;max-width:950px;margin:auto;padding:25px 17px 110px}
-.page.active{display:block}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif}
-h1{font-size:30px;margin:5px 0 22px}
-.subtitle{color:var(--muted);font-size:13px;margin-top:-15px;margin-bottom:22px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-button{border:0;cursor:pointer;font-weight:700}
-.primary{background:linear-gradient(120deg,var(--purple),var(--purple2));color:white;padding:13px 17px;border-radius:12px}
-.secondary{background:var(--card2);border:1px solid var(--border);color:white;padding:13px 17px;border-radius:12px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat,.panel,.product{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:18px}
-.stat-label{font-size:12px;color:var(--muted);margin-bottom:12px}
-.stat-value{font:700 29px 'Space Grotesk';letter-spacing:-1px}
-.stat-note{font-size:11px;color:var(--purple);margin-top:7px}
-.panel{margin-top:14px}
-.panel h3{font-size:16px;margin:0 0 14px}
-.product{display:flex;gap:13px;align-items:center;margin-bottom:11px}
-.product img{width:76px;height:76px;object-fit:cover;border-radius:12px;background:var(--card2)}
-.product-details{flex:1;min-width:0}
-.product-name{font-weight:700}
-.product-info{color:var(--muted);font-size:12px;margin-top:6px}
-.product-price{font-weight:700;color:var(--green);margin-top:7px;font-size:13px}
-.badge{font-size:10px;color:#c6a5ff;background:#302047;padding:6px 9px;border-radius:20px}
-.form{display:grid;gap:13px}
-label{font-size:12px;color:var(--muted);font-weight:600}
-input,select{display:block;width:100%;margin-top:6px;padding:13px;background:#0d0d15;color:white;border:1px solid var(--border);border-radius:10px;outline:none}
-input:focus,select:focus{border-color:var(--purple)}
-input[type=file]{font-size:12px}
-.preview{width:100%;max-height:180px;object-fit:contain;background:#0d0d15;border-radius:12px;display:none;margin-top:8px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.close{background:var(--card2);color:white;border-radius:50%;width:35px;height:35px;font-size:20px}
-.bottom{position:fixed;bottom:10px;left:10px;right:10px;max-width:650px;margin:auto;height:66px;background:#171722;border:1px solid #37334b;border-radius:22px;display:flex;justify-content:space-around;align-items:center;z-index:10}
-.nav{background:transparent;color:var(--muted);padding:11px 9px;border-radius:12px;font-size:11px}
-.nav.active{background:#33234e;color:#d4b8ff}
-.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:570px}
-td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--border)}
-th{color:var(--muted)}
-.table-wrap{overflow-x:auto}
-.green{color:var(--green);font-weight:700}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+:root{
+--bg:#09090e;
+--card:#14141e;
+--card2:#1c1c29;
+--purple:#985cff;
+--purple2:#713bea;
+--text:#f7f5ff;
+--muted:#9290a5;
+--green:#42dfa0;
+--border:#29283a;
+}
+
+*{
+box-sizing:border-box;
+}
+
+html{
+width:100%;
+max-width:100%;
+overflow-x:hidden;
+-webkit-text-size-adjust:100%;
+}
+
+body{
+margin:0;
+width:100%;
+max-width:100%;
+overflow-x:hidden;
+background:var(--bg);
+color:var(--text);
+font-family:Inter,Arial,sans-serif;
+}
+
+button,input,select{
+font:inherit;
+}
+
+input,select{
+font-size:16px;
+}
+
+button{
+font-size:16px;
+}
+
+.header{
+height:76px;
+padding:0 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#11111a;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+font:700 23px 'Space Grotesk';
+letter-spacing:-1px;
+}
+
+.logo span{
+color:var(--purple);
+}
+
+.avatar{
+background:#33234e;
+color:#cbaaff;
+border-radius:50%;
+padding:12px 15px;
+font-weight:700;
+}
+
+.page{
+display:none;
+width:100%;
+min-width:0;
+max-width:950px;
+margin:auto;
+padding:25px 17px 110px;
+}
+
+.page.active{
+display:block;
+}
+
+h1,h2,h3{
+font-family:'Space Grotesk',sans-serif;
+}
+
+h1{
+font-size:30px;
+margin:5px 0 22px;
+}
+
+.subtitle{
+color:var(--muted);
+font-size:13px;
+margin-top:-15px;
+margin-bottom:22px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+button{
+border:0;
+cursor:pointer;
+font-weight:700;
+}
+
+.primary{
+background:linear-gradient(120deg,var(--purple),var(--purple2));
+color:white;
+padding:13px 17px;
+border-radius:12px;
+}
+
+.secondary{
+background:var(--card2);
+border:1px solid var(--border);
+color:white;
+padding:13px 17px;
+border-radius:12px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.stat,.panel,.product{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+padding:18px;
+min-width:0;
+}
+
+.stat-label{
+font-size:12px;
+color:var(--muted);
+margin-bottom:12px;
+}
+
+.stat-value{
+font:700 29px 'Space Grotesk';
+letter-spacing:-1px;
+overflow-wrap:anywhere;
+}
+
+.stat-note{
+font-size:11px;
+color:var(--purple);
+margin-top:7px;
+}
+
+.panel{
+margin-top:14px;
+overflow:hidden;
+}
+
+.panel h3{
+font-size:16px;
+margin:0 0 14px;
+}
+
+.product{
+display:flex;
+gap:13px;
+align-items:center;
+margin-bottom:11px;
+}
+
+.product img{
+width:76px;
+height:76px;
+object-fit:cover;
+border-radius:12px;
+background:var(--card2);
+flex-shrink:0;
+}
+
+.product-details{
+flex:1;
+min-width:0;
+}
+
+.product-name{
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+.product-info{
+color:var(--muted);
+font-size:12px;
+margin-top:6px;
+overflow-wrap:anywhere;
+}
+
+.product-price{
+font-weight:700;
+color:var(--green);
+margin-top:7px;
+font-size:13px;
+}
+
+.badge{
+font-size:10px;
+color:#c6a5ff;
+background:#302047;
+padding:6px 9px;
+border-radius:20px;
+flex-shrink:0;
+}
+
+.form{
+display:grid;
+gap:13px;
+}
+
+label{
+font-size:12px;
+color:var(--muted);
+font-weight:600;
+}
+
+input,select{
+display:block;
+width:100%;
+max-width:100%;
+margin-top:6px;
+padding:13px;
+background:#0d0d15;
+color:white;
+border:1px solid var(--border);
+border-radius:10px;
+outline:none;
+}
+
+input:focus,select:focus{
+border-color:var(--purple);
+}
+
+input[type=file]{
+font-size:12px;
+}
+
+.preview{
+width:100%;
+max-height:180px;
+object-fit:contain;
+background:#0d0d15;
+border-radius:12px;
+display:none;
+margin-top:8px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000c;
+z-index:20;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.modal.show{
+display:flex;
+}
+
+.modal-box{
+width:100%;
+max-width:460px;
+max-height:90vh;
+overflow:auto;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+padding:20px;
+}
+
+.modal-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+}
+
+.close{
+background:var(--card2);
+color:white;
+border-radius:50%;
+width:35px;
+height:35px;
+font-size:20px;
+}
+
+.bottom{
+position:fixed;
+bottom:10px;
+left:10px;
+right:10px;
+max-width:650px;
+margin:auto;
+height:66px;
+background:#171722;
+border:1px solid #37334b;
+border-radius:22px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:10;
+}
+
+.nav{
+background:transparent;
+color:var(--muted);
+padding:11px 9px;
+border-radius:12px;
+font-size:11px;
+}
+
+.nav.active{
+background:#33234e;
+color:#d4b8ff;
+}
+
+.empty{
+text-align:center;
+color:var(--muted);
+padding:28px 10px;
+font-size:13px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:12px;
+min-width:570px;
+}
+
+td,th{
+text-align:left;
+padding:12px 8px;
+border-bottom:1px solid var(--border);
+}
+
+th{
+color:var(--muted);
+}
+
+.green{
+color:var(--green);
+font-weight:700;
+}
+
+.table-wrap{
+overflow-x:auto;
+}
+
+img{
+max-width:100%;
+}
+
+@media(min-width:650px){
+.stats{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+}
+
+@media(max-width:380px){
+.page{
+padding-left:12px;
+padding-right:12px;
+}
+
+.stat{
+padding:13px;
+}
+
+.stat-value{
+font-size:24px;
+}
+
+.product{
+gap:9px;
+padding:12px;
+}
+
+.badge{
+font-size:9px;
+}
+}
 </style>
 </head>
+
 <body>
+
 <header class="header">
 <div class="logo">Resell<span>Track</span></div>
 <div class="avatar">R</div>
@@ -72,17 +423,40 @@ th{color:var(--muted)}
 <section id="dashboard" class="page active">
 <h1>Dashboard</h1>
 <p class="subtitle">Ton activité de revente en un coup d'œil.</p>
+
 <div class="actions">
 <button class="primary" onclick="openProduct()">＋ Ajouter un article</button>
 <button class="secondary" onclick="openSale()">Enregistrer une vente</button>
 </div>
+
 <div class="stats">
-<div class="stat"><div class="stat-label">Bénéfice net</div><div class="stat-value" id="profit">0 €</div><div class="stat-note">Total réalisé</div></div>
-<div class="stat"><div class="stat-label">Chiffre d'affaires</div><div class="stat-value" id="revenue">0 €</div><div class="stat-note">Ventes enregistrées</div></div>
-<div class="stat"><div class="stat-label">Articles vendus</div><div class="stat-value" id="sold">0</div></div>
-<div class="stat"><div class="stat-label">Stock disponible</div><div class="stat-value" id="stock">0</div></div>
+<div class="stat">
+<div class="stat-label">Bénéfice net</div>
+<div class="stat-value" id="profit">0 €</div>
+<div class="stat-note">Total réalisé</div>
 </div>
-<div class="panel"><h3>📈 Dernières ventes</h3><div id="trend" class="empty">Aucune vente.</div></div>
+
+<div class="stat">
+<div class="stat-label">Chiffre d'affaires</div>
+<div class="stat-value" id="revenue">0 €</div>
+<div class="stat-note">Ventes enregistrées</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Articles vendus</div>
+<div class="stat-value" id="sold">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Stock disponible</div>
+<div class="stat-value" id="stock">0</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>📈 Dernières ventes</h3>
+<div id="trend" class="empty">Aucune vente.</div>
+</div>
 </section>
 
 <section id="products" class="page">
@@ -94,22 +468,74 @@ th{color:var(--muted)}
 
 <section id="inventory" class="page">
 <h1>Mon stock</h1>
+
 <div class="stats">
-<div class="stat"><div class="stat-label">Articles en stock</div><div class="stat-value" id="invItems">0</div></div>
-<div class="stat"><div class="stat-label">Valeur d'achat</div><div class="stat-value" id="invCost">0 €</div></div>
-<div class="stat"><div class="stat-label">Valeur de vente estimée</div><div class="stat-value" id="invList">0 €</div></div>
-<div class="stat"><div class="stat-label">Bénéfice potentiel</div><div class="stat-value" id="potential">0 €</div></div>
+<div class="stat">
+<div class="stat-label">Articles en stock</div>
+<div class="stat-value" id="invItems">0</div>
 </div>
-<div class="panel table-wrap"><table><thead><tr><th>Article</th><th>Plateforme</th><th>Achat</th><th>Vente</th><th>Quantité</th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+
+<div class="stat">
+<div class="stat-label">Valeur d'achat</div>
+<div class="stat-value" id="invCost">0 €</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Valeur de vente estimée</div>
+<div class="stat-value" id="invList">0 €</div>
+</div>
+
+<div class="stat">
+<div class="stat-label">Bénéfice potentiel</div>
+<div class="stat-value" id="potential">0 €</div>
+</div>
+</div>
+
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>Article</th>
+<th>Plateforme</th>
+<th>Achat</th>
+<th>Vente</th>
+<th>Quantité</th>
+</tr>
+</thead>
+<tbody id="inventoryTable"></tbody>
+</table>
+</div>
 </section>
 
 <section id="sales" class="page">
 <h1>Mes ventes</h1>
+
 <div class="stats">
-<div class="stat"><div class="stat-label">Chiffre d'affaires</div><div class="stat-value" id="salesRevenue">0 €</div></div>
-<div class="stat"><div class="stat-label">Bénéfice net</div><div class="stat-value" id="salesProfit">0 €</div></div>
+<div class="stat">
+<div class="stat-label">Chiffre d'affaires</div>
+<div class="stat-value" id="salesRevenue">0 €</div>
 </div>
-<div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Article</th><th>Plateforme</th><th>Prix</th><th>Bénéfice</th></tr></thead><tbody id="salesTable"></tbody></table></div>
+
+<div class="stat">
+<div class="stat-label">Bénéfice net</div>
+<div class="stat-value" id="salesProfit">0 €</div>
+</div>
+</div>
+
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Article</th>
+<th>Plateforme</th>
+<th>Prix</th>
+<th>Bénéfice</th>
+</tr>
+</thead>
+<tbody id="salesTable"></tbody>
+</table>
+</div>
 </section>
 
 <nav class="bottom">
@@ -121,78 +547,347 @@ th{color:var(--muted)}
 
 <div class="modal" id="modal">
 <div class="modal-box">
-<div class="modal-head"><h2 id="modalTitle">Ajouter un article</h2><button class="close" onclick="closeModal()">×</button></div>
+
+<div class="modal-head">
+<h2 id="modalTitle">Ajouter un article</h2>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+
 <div id="productForm" class="form">
-<label>Photo de l'article<input id="pPhoto" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="preview" alt="Aperçu de la photo"></label>
-<label>Nom de l'article<input id="pName" placeholder="Ex : Nike Air Max"></label>
-<label>Marque<input id="pBrand" placeholder="Ex : Nike"></label>
-<label>Catégorie<input id="pCategory" placeholder="Ex : Chaussures"></label>
-<label>Taille<input id="pSize" placeholder="Ex : 39"></label>
-<label>Plateforme<select id="pPlatform"><option>Vinted</option><option>Whatnot</option><option>eBay</option><option>Leboncoin</option><option>Autre</option></select></label>
-<label>Prix d'achat (€)<input id="pCost" type="number" min="0" step="0.01" placeholder="0.00"></label>
-<label>Prix de vente souhaité (€)<input id="pList" type="number" min="0" step="0.01" placeholder="0.00"></label>
-<label>Quantité<input id="pQty" type="number" min="1" value="1"></label>
+
+<label>Photo de l'article
+<input id="pPhoto" type="file" accept="image/*" onchange="previewPhoto(event)">
+<img id="photoPreview" class="preview" alt="Aperçu de la photo">
+</label>
+
+<label>Nom de l'article
+<input id="pName" placeholder="Ex : Nike Air Max">
+</label>
+
+<label>Marque
+<input id="pBrand" placeholder="Ex : Nike">
+</label>
+
+<label>Catégorie
+<input id="pCategory" placeholder="Ex : Chaussures">
+</label>
+
+<label>Taille
+<input id="pSize" placeholder="Ex : 39">
+</label>
+
+<label>Plateforme
+<select id="pPlatform">
+<option>Vinted</option>
+<option>Whatnot</option>
+<option>eBay</option>
+<option>Leboncoin</option>
+<option>Autre</option>
+</select>
+</label>
+
+<label>Prix d'achat (€)
+<input id="pCost" type="number" min="0" step="0.01" placeholder="0.00">
+</label>
+
+<label>Prix de vente souhaité (€)
+<input id="pList" type="number" min="0" step="0.01" placeholder="0.00">
+</label>
+
+<label>Quantité
+<input id="pQty" type="number" min="1" value="1">
+</label>
+
 <button class="primary" onclick="addProduct()">Enregistrer l'article</button>
 </div>
+
 <div id="saleForm" class="form" style="display:none">
-<label>Article<select id="sProduct"></select></label>
-<label>Prix de vente (€)<input id="sPrice" type="number" min="0" step="0.01"></label>
-<label>Frais (€)<input id="sFees" type="number" min="0" step="0.01" value="0"></label>
-<label>Livraison (€)<input id="sShipping" type="number" min="0" step="0.01" value="0"></label>
-<label>Date<input id="sDate" type="date"></label>
+
+<label>Article
+<select id="sProduct"></select>
+</label>
+
+<label>Prix de vente (€)
+<input id="sPrice" type="number" min="0" step="0.01">
+</label>
+
+<label>Frais (€)
+<input id="sFees" type="number" min="0" step="0.01" value="0">
+</label>
+
+<label>Livraison (€)
+<input id="sShipping" type="number" min="0" step="0.01" value="0">
+</label>
+
+<label>Date
+<input id="sDate" type="date">
+</label>
+
 <button class="primary" onclick="recordSale()">Enregistrer la vente</button>
 </div>
+
 </div>
 </div>
 
 <script>
 const KEY="reselltrack_dark_v1";
+
 let data;
-try{data=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"sales":[]}');}
-catch(e){data={products:[],sales:[]};}
+
+try{
+data=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"sales":[]}');
+}catch(e){
+data={products:[],sales:[]};
+}
+
 if(!Array.isArray(data.products))data.products=[];
 if(!Array.isArray(data.sales))data.sales=[];
 
 let pendingPhoto="";
-function euro(n){return new Intl.NumberFormat('fr-BE',{style:'currency',currency:'EUR'}).format(Number(n)||0);}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert("Stockage plein. Essaie une photo plus légère.");}render();}
-function safe(t){return String(t||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
-function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render();window.scrollTo(0,0);}
-function openModal(){document.getElementById('modal').classList.add('show');}
-function closeModal(){document.getElementById('modal').classList.remove('show');}
-function openProduct(){document.getElementById('modalTitle').textContent="Ajouter un article";document.getElementById('productForm').style.display='grid';document.getElementById('saleForm').style.display='none';pendingPhoto="";document.getElementById('pPhoto').value="";document.getElementById('photoPreview').style.display='none';openModal();}
-function previewPhoto(e){const file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){alert("Photo trop lourde : maximum 2 Mo.");e.target.value="";return;}const reader=new FileReader();reader.onload=()=>{pendingPhoto=reader.result;const img=document.getElementById('photoPreview');img.src=pendingPhoto;img.style.display='block';};reader.readAsDataURL(file);}
-function addProduct(){
-const name=document.getElementById('pName').value.trim(),cost=Number(document.getElementById('pCost').value),list=Number(document.getElementById('pList').value),qty=Math.max(1,Number(document.getElementById('pQty').value)||1);
-if(!name||document.getElementById('pCost').value===""||document.getElementById('pList').value===""||cost<0||list<0){alert("Remplis le nom et les deux prix.");return;}
-data.products.push({id:Date.now(),name,brand:document.getElementById('pBrand').value.trim(),category:document.getElementById('pCategory').value.trim(),size:document.getElementById('pSize').value.trim(),platform:document.getElementById('pPlatform').value,cost,list,qty,photo:pendingPhoto,bought:new Date().toISOString().slice(0,10)});
-save();closeModal();
+
+function euro(n){
+return new Intl.NumberFormat('fr-BE',{
+style:'currency',
+currency:'EUR'
+}).format(Number(n)||0);
 }
-function openSale(){
-const available=data.products.filter(p=>p.qty>0);
-if(!available.length){alert("Ajoute d'abord un article en stock.");return;}
-document.getElementById('modalTitle').textContent="Enregistrer une vente";document.getElementById('productForm').style.display='none';document.getElementById('saleForm').style.display='grid';
-document.getElementById('sProduct').innerHTML=available.map(p=>`<option value="${p.id}">${safe(p.name)} — ${euro(p.list)}</option>`).join('');
-document.getElementById('sDate').value=new Date().toISOString().slice(0,10);openModal();
-}
-function recordSale(){
-const id=Number(document.getElementById('sProduct').value),p=data.products.find(x=>x.id===id),price=Number(document.getElementById('sPrice').value),fees=Number(document.getElementById('sFees').value)||0,shipping=Number(document.getElementById('sShipping').value)||0,date=document.getElementById('sDate').value;
-if(!p||price<=0||p.qty<1){alert("Vérifie le prix et l'article.");return;}
-const profit=price-p.cost-fees-shipping;
-data.sales.push({date,product:p.name,platform:p.platform,price,fees,shipping,profit,cost:p.cost,photo:p.photo||""});p.qty--;save();closeModal();
-}
-function render(){
-const revenue=data.sales.reduce((a,s)=>a+s.price,0),profit=data.sales.reduce((a,s)=>a+s.profit,0),sold=data.sales.length,stock=data.products.reduce((a,p)=>a+p.qty,0);
-document.getElementById('profit').textContent=euro(profit);document.getElementById('revenue').textContent=euro(revenue);document.getElementById('sold').textContent=sold;document.getElementById('stock').textContent=stock;
-document.getElementById('salesRevenue').textContent=euro(revenue);document.getElementById('salesProfit').textContent=euro(profit);
-const cost=data.products.reduce((a,p)=>a+p.cost*p.qty,0),list=data.products.reduce((a,p)=>a+p.list*p.qty,0);
-document.getElementById('invItems').textContent=stock;document.getElementById('invCost').textContent=euro(cost);document.getElementById('invList').textContent=euro(list);document.getElementById('potential').textContent=euro(list-cost);
-document.getElementById('productsList').innerHTML=data.products.length?data.products.slice().reverse().map(p=>`<div class="product">${p.photo?`<img src="${p.photo}" alt="">`:`<div style="width:76px;height:76px;border-radius:12px;background:#242236;display:grid;place-items:center">📦</div>`}<div class="product-details"><div class="product-name">${safe(p.name)}</div><div class="product-info">${safe(p.brand)} · ${safe(p.size)} · ${safe(p.platform||"Autre")}</div><div class="product-price">${euro(p.cost)} → ${euro(p.list)}</div><div class="product-info">Quantité : ${p.qty}</div></div><span class="badge">${p.qty>0?"En stock":"Vendu"}</span></div>`).join(""):'<div class="empty">Aucun article. Ajoute ton premier produit !</div>';
-document.getElementById('inventoryTable').innerHTML=data.products.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.platform||"—")}</td><td>${euro(p.cost)}</td><td>${euro(p.list)}</td><td>${p.qty}</td></tr>`).join('')||'<tr><td colspan="5">Stock vide</td></tr>';
-document.getElementById('salesTable').innerHTML=data.sales.slice().reverse().map(s=>`<tr><td>${safe(s.date)}</td><td>${safe(s.product)}</td><td>${safe(s.platform||"—")}</td><td>${euro(s.price)}</td><td class="green">${euro(s.profit)}</td></tr>`).join('')||'<tr><td colspan="5">Aucune vente</td></tr>';
-document.getElementById('trend').innerHTML=data.sales.length?data.sales.slice().reverse().slice(0,6).map(s=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">${safe(s.date)} · ${safe(s.product)}</span><b class="green">${euro(s.profit)}</b></div>`).join(""):'Aucune vente pour le moment.';
+
+function save(){
+try{
+localStorage.setItem(KEY,JSON.stringify(data));
+}catch(e){
+alert("Stockage plein. Essaie une photo plus légère.");
 }
 render();
+}
+
+function safe(t){
+return String(t||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c]));
+}
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+
+render();
+window.scrollTo(0,0);
+}
+
+function openModal(){
+document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){
+document.getElementById('modal').classList.remove('show');
+}
+
+function openProduct(){
+document.getElementById('modalTitle').textContent="Ajouter un article";
+document.getElementById('productForm').style.display='grid';
+document.getElementById('saleForm').style.display='none';
+
+pendingPhoto="";
+document.getElementById('pPhoto').value="";
+document.getElementById('photoPreview').style.display='none';
+
+openModal();
+}
+
+function previewPhoto(e){
+const file=e.target.files[0];
+if(!file)return;
+
+if(file.size>2*1024*1024){
+alert("Photo trop lourde : maximum 2 Mo.");
+e.target.value="";
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+pendingPhoto=reader.result;
+const img=document.getElementById('photoPreview');
+img.src=pendingPhoto;
+img.style.display='block';
+};
+
+reader.readAsDataURL(file);
+}
+
+function addProduct(){
+const name=document.getElementById('pName').value.trim();
+const cost=Number(document.getElementById('pCost').value);
+const list=Number(document.getElementById('pList').value);
+const qty=Math.max(1,Number(document.getElementById('pQty').value)||1);
+
+if(!name||
+document.getElementById('pCost').value===""||
+document.getElementById('pList').value===""||
+cost<0||list<0){
+alert("Remplis le nom et les deux prix.");
+return;
+}
+
+data.products.push({
+id:Date.now(),
+name,
+brand:document.getElementById('pBrand').value.trim(),
+category:document.getElementById('pCategory').value.trim(),
+size:document.getElementById('pSize').value.trim(),
+platform:document.getElementById('pPlatform').value,
+cost,
+list,
+qty,
+photo:pendingPhoto,
+bought:new Date().toISOString().slice(0,10)
+});
+
+save();
+closeModal();
+}
+
+function openSale(){
+const available=data.products.filter(p=>p.qty>0);
+
+if(!available.length){
+alert("Ajoute d'abord un article en stock.");
+return;
+}
+
+document.getElementById('modalTitle').textContent="Enregistrer une vente";
+document.getElementById('productForm').style.display='none';
+document.getElementById('saleForm').style.display='grid';
+
+document.getElementById('sProduct').innerHTML=available.map(p=>
+`<option value="${p.id}">${safe(p.name)} — ${euro(p.list)}</option>`
+).join('');
+
+document.getElementById('sDate').value=new Date().toISOString().slice(0,10);
+
+openModal();
+}
+
+function recordSale(){
+const id=Number(document.getElementById('sProduct').value);
+const p=data.products.find(x=>x.id===id);
+const price=Number(document.getElementById('sPrice').value);
+const fees=Number(document.getElementById('sFees').value)||0;
+const shipping=Number(document.getElementById('sShipping').value)||0;
+const date=document.getElementById('sDate').value;
+
+if(!p||price<=0||p.qty<1){
+alert("Vérifie le prix et l'article.");
+return;
+}
+
+const profit=price-p.cost-fees-shipping;
+
+data.sales.push({
+date,
+product:p.name,
+platform:p.platform,
+price,
+fees,
+shipping,
+profit,
+cost:p.cost,
+photo:p.photo||""
+});
+
+p.qty--;
+
+save();
+closeModal();
+}
+
+function render(){
+const revenue=data.sales.reduce((a,s)=>a+s.price,0);
+const profit=data.sales.reduce((a,s)=>a+s.profit,0);
+const sold=data.sales.length;
+const stock=data.products.reduce((a,p)=>a+p.qty,0);
+
+document.getElementById('profit').textContent=euro(profit);
+document.getElementById('revenue').textContent=euro(revenue);
+document.getElementById('sold').textContent=sold;
+document.getElementById('stock').textContent=stock;
+
+document.getElementById('salesRevenue').textContent=euro(revenue);
+document.getElementById('salesProfit').textContent=euro(profit);
+
+const cost=data.products.reduce((a,p)=>a+p.cost*p.qty,0);
+const list=data.products.reduce((a,p)=>a+p.list*p.qty,0);
+
+document.getElementById('invItems').textContent=stock;
+document.getElementById('invCost').textContent=euro(cost);
+document.getElementById('invList').textContent=euro(list);
+document.getElementById('potential').textContent=euro(list-cost);
+
+document.getElementById('productsList').innerHTML=
+data.products.length?
+data.products.slice().reverse().map(p=>`
+<div class="product">
+${p.photo?
+`<img src="${p.photo}" alt="">`:
+`<div style="width:76px;height:76px;border-radius:12px;background:#242236;display:grid;place-items:center;flex-shrink:0">📦</div>`
+}
+<div class="product-details">
+<div class="product-name">${safe(p.name)}</div>
+<div class="product-info">${safe(p.brand)} · ${safe(p.size)} · ${safe(p.platform||"Autre")}</div>
+<div class="product-price">${euro(p.cost)} → ${euro(p.list)}</div>
+<div class="product-info">Quantité : ${p.qty}</div>
+</div>
+<span class="badge">${p.qty>0?"En stock":"Vendu"}</span>
+</div>
+`).join(''):
+'<div class="empty">Aucun article. Ajoute ton premier produit !</div>';
+
+document.getElementById('inventoryTable').innerHTML=
+data.products.map(p=>`
+<tr>
+<td>${safe(p.name)}</td>
+<td>${safe(p.platform||"—")}</td>
+<td>${euro(p.cost)}</td>
+<td>${euro(p.list)}</td>
+<td>${p.qty}</td>
+</tr>
+`).join('')||
+'<tr><td colspan="5">Stock vide</td></tr>';
+
+document.getElementById('salesTable').innerHTML=
+data.sales.slice().reverse().map(s=>`
+<tr>
+<td>${safe(s.date)}</td>
+<td>${safe(s.product)}</td>
+<td>${safe(s.platform||"—")}</td>
+<td>${euro(s.price)}</td>
+<td class="green">${euro(s.profit)}</td>
+</tr>
+`).join('')||
+'<tr><td colspan="5">Aucune vente</td></tr>';
+
+document.getElementById('trend').innerHTML=
+data.sales.length?
+data.sales.slice().reverse().slice(0,6).map(s=>`
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px">
+<span style="color:var(--muted)">${safe(s.date)} · ${safe(s.product)}</span>
+<b class="green">${euro(s.profit)}</b>
+</div>
+`).join(''):
+'Aucune vente pour le moment.';
+}
+
+render();
 </script>
+
 </body>
 </html>
